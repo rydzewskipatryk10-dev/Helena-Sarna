@@ -1858,3 +1858,98 @@ html,body{overflow-x:clip}
   }
   #kontakt .contact-form { margin-bottom: 0; }
 }
+
+
+/* Desktop hero: compact trust figures beneath the consultation CTA, like mobile. */
+.hero-trust-inline { display: none; }
+@media (min-width: 1051px) {
+  #poczatek {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  #poczatek > .trust-bar--hero-desktop {
+    display: none !important;
+  }
+  #poczatek > .hero .hero-copy {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+    padding-top: clamp(95px, 11vh, 130px);
+    padding-bottom: 28px;
+  }
+  #poczatek .hero-trust-inline {
+    display: block;
+    box-sizing: border-box;
+    width: min(100%, 555px);
+    margin-top: 29px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(232, 203, 146, .29);
+  }
+  #poczatek .hero-trust-inline .trust-inner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 0;
+    margin: 0;
+    max-width: none;
+  }
+  #poczatek .hero-trust-inline .trust-inner > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    min-width: 0;
+    gap: 6px;
+    padding: 3px 7px 5px;
+    border-right: 1px solid rgba(232, 203, 146, .29);
+    text-align: center;
+  }
+  #poczatek .hero-trust-inline .trust-inner > div:last-child {
+    border-right: 0;
+  }
+  #poczatek .hero-trust-inline .trust-inner strong {
+    color: #e8cb92;
+    font: 600 clamp(22px, 2.2vw, 32px)/1.05 Georgia, serif;
+  }
+  #poczatek .hero-trust-inline .trust-inner span {
+    color: #f8f0dc;
+    font: 400 clamp(10px, .85vw, 12px)/1.35 Arial, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  /* Frame photo below the navigation so the head is not hidden beneath it. */
+  #poczatek > .hero .portrait {
+    margin: clamp(102px, 11vh, 135px) clamp(16px, 2.5vw, 35px) 34px 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  #poczatek > .hero .portrait-photo {
+    inset: 0;
+    transform: none;
+  }
+  #poczatek > .hero .portrait-photo img {
+    object-fit: cover;
+    object-position: 50% 17%;
+  }
+  #poczatek > .hero .portrait-labels {
+    inset: 20px;
+  }
+}
+#poczatek .hero-trust-inline .trust-inner {
+  transition: opacity 460ms ease, transform 460ms cubic-bezier(.22,1,.36,1);
+}
+#poczatek .hero-trust-inline.is-reveal-ready:not(.is-revealed) .trust-inner {
+  opacity: 0;
+  transform: translateY(12px);
+}
+#poczatek .hero-trust-inline.is-revealed .trust-inner {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #poczatek .hero-trust-inline .trust-inner {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
