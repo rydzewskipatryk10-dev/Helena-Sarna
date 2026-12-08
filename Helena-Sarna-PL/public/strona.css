@@ -1724,3 +1724,55 @@ html,body{overflow-x:clip}
     line-height: 1.25;
   }
 }
+
+
+/* Mobile-only contact action: reveal on scroll and keep at viewport bottom. */
+.mobile-sticky-call { display: none; }
+@media (max-width: 620px) {
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-sticky-call {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(232, 203, 146, .32);
+    background: rgba(21, 36, 29, .97);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(100%);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .mobile-sticky-call.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .mobile-sticky-call__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    width: 100%;
+    padding: 8px 14px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background: #e8cb92;
+    color: #18291f;
+    text-align: center;
+    text-decoration: none;
+    font: 700 15px/1.2 Arial, sans-serif;
+  }
+  .mobile-sticky-call__link svg { flex: 0 0 auto; }
+  .mobile-sticky-call__link:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-sticky-call { transition: none; }
+}
