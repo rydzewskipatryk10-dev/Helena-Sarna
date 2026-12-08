@@ -1026,3 +1026,94 @@ html,body{overflow-x:clip}
     text-wrap: balance;
   }
 }
+
+
+/* Polish homepage — simplified hero heading and a natural portrait crop. */
+#poczatek .portrait-labels {
+  justify-content: flex-end;
+  align-items: flex-start;
+  inset: 30px 35px 26px;
+}
+#poczatek .portrait-labels .signature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 12px;
+  padding: 0;
+}
+#poczatek .portrait-labels .signature strong {
+  white-space: nowrap;
+}
+#poczatek .portrait-labels .signature .bar-id {
+  color: #e7decb;
+  font: 500 11px/1.35 Arial, sans-serif;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+@media (min-width: 1051px) {
+  #poczatek .hero h1 {
+    max-width: none;
+    font-size: clamp(32px, 3.1vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -.042em;
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+  #poczatek .portrait-photo img {
+    object-position: 50% 70%;
+  }
+}
+@media (min-width: 621px) and (max-width: 1050px) {
+  #poczatek .hero h1 {
+    max-width: 100%;
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.13;
+    letter-spacing: -.042em;
+    white-space: nowrap;
+  }
+  #poczatek .portrait-photo img {
+    object-position: 50% 68%;
+  }
+}
+@media (max-width: 620px) {
+  #poczatek .hero h1 {
+    display: block;
+    margin-bottom: 20px;
+    max-width: none;
+    font-size: clamp(28px, 9.45vw, 40px);
+    line-height: 1.13;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+  #poczatek .hero-copy {
+    padding-top: 21px;
+    padding-bottom: 25px;
+  }
+  #poczatek .hero-description {
+    line-height: 1.65;
+  }
+  #poczatek .hero-message > .cta {
+    min-height: 44px;
+    margin-top: 22px;
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+  #poczatek .portrait-photo img {
+    object-position: 50% 70%;
+  }
+  #poczatek .portrait-labels {
+    inset: 14px 14px 16px;
+  }
+  #poczatek .portrait-labels .signature {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+  #poczatek .portrait-labels .signature strong {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  #poczatek .portrait-labels .signature .bar-id {
+    font-size: clamp(9px, 2.4vw, 11px);
+    letter-spacing: 0;
+  }
+}
