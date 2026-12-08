@@ -1597,9 +1597,9 @@ html,body{overflow-x:clip}
     flex: 0 0 auto;
     width: 100%;
     min-height: 0;
-    height: clamp(400px, 115vw, 515px);
+    height: calc(clamp(400px, 115vw, 515px) - 12px);
     aspect-ratio: auto;
-    margin: 0;
+    margin: 12px 0 0;
     overflow: hidden;
     border-radius: 10px 10px 0 0;
   }
