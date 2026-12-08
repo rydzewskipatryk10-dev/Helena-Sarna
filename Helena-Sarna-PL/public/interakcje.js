@@ -6,7 +6,10 @@ document.querySelectorAll('.burger').forEach(b=>{const n=b.parentNode.querySelec
   if (!bar) return;
   const mobile = window.matchMedia('(max-width: 620px)');
   const update = () => {
-    const visible = mobile.matches && window.scrollY > 16;
+    const contact = document.getElementById('kontakt');
+    const contactRect = contact ? contact.getBoundingClientRect() : null;
+    const contactVisible = contactRect && contactRect.top < window.innerHeight && contactRect.bottom > 0;
+    const visible = mobile.matches && window.scrollY > 16 && !contactVisible;
     bar.classList.toggle('is-visible', visible);
     bar.setAttribute('aria-hidden', String(!visible));
     const action = bar.querySelector('a');
