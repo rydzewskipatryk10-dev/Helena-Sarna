@@ -1676,7 +1676,7 @@ html,body{overflow-x:clip}
     align-self: flex-start;
     color: #fff8e9;
     background: #172019db;
-    border: 1px solid #bfab7f66;
+    border: 1px solid rgba(232, 203, 146, .72);
     border-radius: 3px;
     font-size: .74rem;
     font-family: Arial, sans-serif;
