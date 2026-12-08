@@ -1776,3 +1776,28 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion: reduce) {
   .mobile-sticky-call { transition: none; }
 }
+
+
+/* Trust-strip reveal with subtle entrance; keep all statistics visible without JS. */
+#poczatek > .trust-bar--hero-desktop .trust-inner {
+  transition: opacity 460ms ease, transform 460ms cubic-bezier(.22,1,.36,1);
+}
+#poczatek > .trust-bar--hero-desktop.is-reveal-ready:not(.is-revealed) .trust-inner {
+  opacity: 0;
+  transform: translateY(12px);
+}
+#poczatek > .trust-bar--hero-desktop.is-revealed .trust-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (max-width: 620px) {
+  /* Bring the strip a touch closer to the portrait without resizing the photo. */
+  #poczatek > .trust-bar--hero-desktop { margin-top: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #poczatek > .trust-bar--hero-desktop .trust-inner {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
