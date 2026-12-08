@@ -47,8 +47,7 @@ document.querySelectorAll('.burger').forEach(b=>{const n=b.parentNode.querySelec
   if (!bar) return;
   const mobile = window.matchMedia('(max-width: 620px)');
   const update = () => {
-    const threshold = Math.min(180, Math.max(100, window.innerHeight * .2));
-    const visible = mobile.matches && window.scrollY > threshold;
+    const visible = mobile.matches && window.scrollY > 16;
     bar.classList.toggle('is-visible', visible);
     bar.setAttribute('aria-hidden', String(!visible));
     const action = bar.querySelector('a');
