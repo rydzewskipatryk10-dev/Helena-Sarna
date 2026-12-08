@@ -854,3 +854,19 @@ html,body{overflow-x:clip}
     font-weight: 400;
   }
 }
+
+/* Trust-bar numbers mirror the English demo; keep disclosure visible. */
+#poczatek .trust-note,
+#poczatek + .trust-bar .trust-note {
+  margin: 9px 0 0;
+  color: #b7c3b4;
+  font: 10px/1.25 Arial, sans-serif;
+  letter-spacing: .02em;
+  text-align: center;
+}
+@media (min-width: 1051px) {
+  #poczatek > .trust-bar--hero-desktop {
+    padding-top: 11px;
+    padding-bottom: 10px;
+  }
+}
