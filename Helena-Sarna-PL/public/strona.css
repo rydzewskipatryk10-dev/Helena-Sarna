@@ -1320,7 +1320,7 @@ html,body{overflow-x:clip}
     width: 100%;
     max-width: none;
     margin: 0 0 8px;
-    font-size: clamp(24px, 8.9vw, 39px);
+    font-size: clamp(24px, 10vw, 43px);
     line-height: 1.1;
     letter-spacing: -.052em;
     white-space: nowrap;
