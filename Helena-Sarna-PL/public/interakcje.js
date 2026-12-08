@@ -1,82 +1,81 @@
 document.querySelectorAll('.burger').forEach(b=>{const n=b.parentNode.querySelector('.hero-nav-links');const toggle=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v))};b.onclick=()=>toggle(!n.classList.contains('open'));n.onclick=()=>toggle(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})});document.querySelectorAll('form').forEach(f=>{f.onsubmit=e=>{e.preventDefault();f.querySelector('[role=status]').textContent='Wiadomość nie została wysłana.'};f.querySelector('[type=submit]').disabled=false});document.querySelectorAll('[data-review-select]').forEach(b=>b.onclick=()=>{let k=b.dataset.reviewSelect;document.querySelectorAll('[data-review]').forEach(x=>x.hidden=x.dataset.review!==k);document.querySelectorAll('[data-review-select]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))})
 
-// Trust-bar numbers: count up from 0 every time the visible strip enters the viewport.
+// Trust figures: show a visible zero, then count upwards when scrolled into view.
 (() => {
-  const bars = Array.from(document.querySelectorAll('.trust-bar .trust-inner'));
-  if (!bars.length) return;
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  bars.forEach(bar => {
-    const items = Array.from(bar.querySelectorAll('strong')).map(el => {
-      const label = el.textContent.trim();
-      const target = parseFloat(label.replace(',', '.'));
-      const decimal = label.includes(',');
-      const suffix = label.endsWith('+') ? '+' : '';
-      el.setAttribute('aria-label', label);
-      return { el, label, target, decimal, suffix };
-    }).filter(item => Number.isFinite(item.target));
-
-    let animationFrame = 0;
-    let startTimer = 0;
-    let playing = false;
-    let hasPlayed = false;
-
-    function renderZero() {
-      items.forEach(item => { item.el.textContent = item.decimal ? '0,0' : '0'; });
-    }
-    function renderFinal() {
-      items.forEach(item => { item.el.textContent = item.label; });
-    }
-    function begin() {
-      if (playing || hasPlayed) return;
-      if (reduceMotion) { renderFinal(); hasPlayed = true; return; }
-      playing = true;
-      hasPlayed = true;
-      renderZero();
-      // Let the zero frame paint before the count begins, so it is visible.
-      startTimer = window.setTimeout(() => {
-        let startTime = null;
-        const duration = 2300;
-        function frame(now) {
-          if (startTime === null) startTime = now;
-          const p = Math.min(1, (now - startTime) / duration);
-          const progress = 1 - Math.pow(1 - p, 2);
-          items.forEach(item => {
-            const current = progress * item.target;
-            if (p === 1) {
-              item.el.textContent = item.label;
-            } else {
-              const num = item.decimal ? current.toFixed(1).replace('.', ',') : String(Math.floor(current));
-              item.el.textContent = num + (current >= 1 ? item.suffix : '');
-            }
-          });
-          if (p < 1) animationFrame = window.requestAnimationFrame(frame);
-          else playing = false;
-        }
-        animationFrame = window.requestAnimationFrame(frame);
-      }, 350);
-    }
-
-    // A visible bar should trigger even if the page is refreshed while scrolled.
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.20) begin();
-        });
-      }, { threshold: [0, 0.20, 0.5] });
-      observer.observe(bar);
-    } else {
-      const check = () => {
-        if (hasPlayed) return;
-        const rect = bar.getBoundingClientRect();
-        const visible = Math.min(window.innerHeight, rect.bottom) - Math.max(0, rect.top);
-        if (visible >= Math.min(rect.height * 0.20, 20)) begin();
+  const strips = document.querySelectorAll('.trust-bar .trust-inner');
+  strips.forEach(strip => {
+    const figures = Array.from(strip.querySelectorAll('strong')).map(el => {
+      const text = el.textContent.trim();
+      return {
+        el,
+        text,
+        target: Number.parseFloat(text.replace(',', '.')),
+        decimal: text.includes(','),
+        plus: text.endsWith('+')
       };
-      window.addEventListener('scroll', check, { passive: true });
-      window.addEventListener('resize', check);
-      window.addEventListener('pageshow', check);
-      check();
+    }).filter(figure => Number.isFinite(figure.target));
+    if (!figures.length) return;
+
+    figures.forEach(figure => figure.el.setAttribute('aria-label', figure.text));
+    let active = false;
+    let animationId = 0;
+    let firstFrame = null;
+    let scrollQueued = false;
+
+    const showFinal = () => figures.forEach(f => { f.el.textContent = f.text; });
+    const showZero = () => figures.forEach(f => { f.el.textContent = f.decimal ? '0,0' : '0'; });
+
+    function runCountUp() {
+      if (active) return;
+      active = true;
+      firstFrame = null;
+      showZero();
+      const hold = 450;
+      const duration = 2350;
+      function frame(now) {
+        if (firstFrame === null) firstFrame = now;
+        const elapsed = now - firstFrame;
+        const t = Math.min(1, Math.max(0, (elapsed - hold) / duration));
+        const eased = 1 - Math.pow(1 - t, 2);
+        figures.forEach(f => {
+          if (t === 1) {
+            f.el.textContent = f.text;
+            return;
+          }
+          const n = eased * f.target;
+          const number = f.decimal ? n.toFixed(1).replace('.', ',') : String(Math.floor(n));
+          f.el.textContent = number + (n >= 1 && f.plus ? '+' : '');
+        });
+        if (t < 1) animationId = window.requestAnimationFrame(frame);
+      }
+      animationId = window.requestAnimationFrame(frame);
     }
+
+    function inView() {
+      const rect = strip.getBoundingClientRect();
+      if (rect.height <= 0 || rect.width <= 0) return false;
+      const shown = Math.min(window.innerHeight, rect.bottom) - Math.max(0, rect.top);
+      return shown >= rect.height * 0.65;
+    }
+    function update() {
+      scrollQueued = false;
+      if (inView()) {
+        runCountUp();
+      } else if (active) {
+        window.cancelAnimationFrame(animationId);
+        active = false;
+        showFinal();
+      }
+    }
+    function scheduleUpdate() {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      window.requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    window.requestAnimationFrame(update);
   });
 })();
 
