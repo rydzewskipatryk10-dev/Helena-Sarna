@@ -784,3 +784,73 @@ html,body{overflow-x:clip}
 .industry-band{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}.industry-band h2,.industry-body h2{font:400 clamp(32px,4vw,54px)/1.1 var(--serif);margin:0 0 26px}.industry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.industry-grid a{color:var(--ink);text-decoration:none}.industry-grid a:hover h3{text-decoration:underline;text-underline-offset:4px}.industry-grid img,.industry-photo{display:block;width:100%;aspect-ratio:1.8;object-fit:cover}.industry-grid h3,.industry-body h3{font:400 27px/1.15 var(--serif);margin:16px 0 8px}.industry-grid p{margin:0;color:var(--muted)}.industry-hero{background:var(--moss);color:white}.industry-hero h1{font:400 clamp(40px,5vw,66px)/1.08 var(--serif);margin:0}.industry-body{padding-block:50px}.industry-body .cta{margin-top:15px}@media(max-width:760px){.industry-grid{grid-template-columns:1fr;gap:28px}}
 
 .hero-message:before{content:none!important}.industries{grid-template-columns:repeat(3,minmax(0,1fr))}.practice-section h2{margin-bottom:28px}.hero-navigation a{font-size:14px}.trust-inner strong{font-size:clamp(24px,3vw,40px)}.offer-copy .header-consultation,.offer-actions .header-consultation,.contact-panel .header-consultation{display:inline-flex;color:#ead4a8;border:1px solid #b29c70;padding:12px;border-radius:4px;text-decoration:none}.service-feature,.service-pair{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;padding-block:48px}.service-feature h2,.service-pair h2,.service-faq h2{font:400 clamp(30px,3vw,46px)/1.12 Georgia}.service-feature article{border-top:1px solid #bcad92;padding:14px 0}.service-feature article h3{margin:0;font:25px Georgia}.service-pair{gap:0;padding-top:0}.service-pair section{padding:34px;background:#f2efe6}.service-pair section+section{background:#20352a;color:white}.service-faq{margin:35px auto;padding:25px}.service-faq details{padding:14px 0;border-bottom:1px solid #d8d6c9}.service-faq summary{cursor:pointer;font-weight:600}.offer-split .contact-form{color:#20352a}.practice-card h3{overflow-wrap:anywhere}.hero-top .brand-name{max-width:17ch}@media(max-width:760px){.service-feature,.service-pair,.industries{grid-template-columns:1fr}.service-feature,.service-pair{padding-block:20px}.service-pair{gap:0}.service-feature{gap:5px}.hero-top .brand-name small{font-size:9px}.offer-header-shell{overflow:visible!important}}
+
+
+/* Polish homepage — desktop trust strip integrated into hero. */
+#poczatek .trust-bar--hero-desktop,
+#poczatek .hero-description-mobile { display: none; }
+
+@media (min-width: 1051px) {
+  #poczatek {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100svh;
+    min-height: 650px;
+  }
+  #poczatek > .hero {
+    grid-row: 1;
+    min-height: 0;
+    height: 100%;
+    align-self: stretch;
+  }
+  #poczatek > .trust-bar--hero-desktop {
+    display: block;
+    grid-row: 2;
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 14px 5% 13px;
+    background: #20352a;
+    border-top: 1px solid rgba(232, 203, 146, .25);
+  }
+  #poczatek > .trust-bar--hero-desktop .trust-inner {
+    max-width: 1100px;
+    gap: 0;
+  }
+  #poczatek > .trust-bar--hero-desktop .trust-inner > div {
+    gap: 4px;
+  }
+  #poczatek > .trust-bar--hero-desktop .trust-inner strong {
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.05;
+  }
+  #poczatek > .trust-bar--hero-desktop .trust-inner span {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  #poczatek + .trust-bar { display: none; }
+}
+
+/* Mobile/tablet: the original trust bar stays BELOW the portrait. */
+@media (max-width: 1050px) {
+  #poczatek .hero-description-desktop { display: none; }
+  #poczatek .hero-description-mobile { display: inline; }
+}
+@media (max-width: 620px) {
+  #poczatek .brand-destination { display: none; }
+  #poczatek .hero-copy { padding: 10px 3px 20px; }
+  #poczatek .hero-message { transform: none; }
+  #poczatek .hero h1 {
+    font-size: clamp(38px, 9.5vw, 48px);
+    line-height: 1.07;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  #poczatek .hero-copy p {
+    max-width: 36ch;
+    margin: 14px 0 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+}
