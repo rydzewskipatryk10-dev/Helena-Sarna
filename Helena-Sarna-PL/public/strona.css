@@ -1265,7 +1265,14 @@ html,body{overflow-x:clip}
     line-height: 1.1;
   }
   #poczatek .hero-top .brand-name small { font-size: clamp(8px, 2vw, 10px); }
+  #poczatek .brand-origin {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
   #poczatek .hero-navigation {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 34px;
     align-items: center;
@@ -1320,7 +1327,7 @@ html,body{overflow-x:clip}
     width: 100%;
     max-width: none;
     margin: 0 0 8px;
-    font-size: clamp(24px, 10vw, 43px);
+    font-size: clamp(24px, 8.6vw, 40px);
     line-height: 1.1;
     letter-spacing: -.052em;
     white-space: nowrap;
@@ -1367,7 +1374,7 @@ html,body{overflow-x:clip}
     height: 100%;
     object-fit: cover;
     object-position: 50% 72%;
-    transform: scale(1.25);
+    transform: none !important;
     transform-origin: center center;
   }
   #poczatek .portrait-location {
@@ -1377,10 +1384,15 @@ html,body{overflow-x:clip}
     left: 13px;
     z-index: 5;
     max-width: calc(100% - 26px);
-    color: #f3dab0;
-    font: 700 clamp(9px, 2.3vw, 11px)/1.35 Arial, sans-serif;
-    letter-spacing: .11em;
-    text-shadow: 0 1px 6px rgba(0,0,0,.72);
+    width: max-content;
+    padding: 6px 9px;
+    border: 1px solid rgba(191,171,127,.4);
+    border-radius: 3px;
+    background: rgba(23,32,25,.86);
+    color: #fff8e9;
+    font: 500 clamp(10px, 2.7vw, 12px)/1.35 Arial, sans-serif;
+    letter-spacing: .01em;
+    text-shadow: none;
   }
   #poczatek .portrait-labels { inset: 12px 13px 13px; }
   #poczatek .portrait-labels .signature { flex-wrap: nowrap; gap: 7px; }
@@ -1438,6 +1450,7 @@ html,body{overflow-x:clip}
     padding: 0;
     font-size: 0;
   }
+  #poczatek .hero-navigation .header-consultation span { display: none; }
 }
 /* Extremely short mobile viewports: allow scrolling rather than clipping content. */
 @media (max-width: 620px) and (max-height: 610px) {
