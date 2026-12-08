@@ -54,7 +54,7 @@ document.querySelectorAll('.burger').forEach(b=>{const n=b.parentNode.querySelec
     }
     const available = title.clientWidth - 6;
     if (available <= 0) return;
-    let size = Math.min(46, window.innerWidth * .115);
+    let size = Math.min(54, window.innerWidth * .14);
     for (; size > 22; size -= .5) {
       title.style.fontSize = size + 'px';
       if (range.getBoundingClientRect().width <= available) break;
