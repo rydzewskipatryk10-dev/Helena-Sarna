@@ -1953,3 +1953,16 @@ html,body{overflow-x:clip}
     transform: none !important;
   }
 }
+
+
+/* Final desktop/tablet guard: never render the mobile portrait CTA outside mobile. */
+@media (min-width: 621px) {
+  #poczatek > .hero > a.mobile-portrait-cta { display: none !important; }
+}
+@media (min-width: 1051px) {
+  #poczatek > .hero {
+    grid-template-columns: minmax(0,47%) minmax(0,53%);
+    grid-template-rows: minmax(0,1fr);
+  }
+  #poczatek > .hero .portrait-photo img { object-position: 50% 52%; }
+}
