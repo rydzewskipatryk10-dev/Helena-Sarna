@@ -1854,7 +1854,7 @@ html,body{overflow-x:clip}
   body { padding-bottom: 0; }
   #kontakt {
     margin-bottom: 0;
-    padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
   }
   #kontakt .contact-form { margin-bottom: 0; }
 }
