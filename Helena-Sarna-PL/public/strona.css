@@ -907,60 +907,122 @@ html,body{overflow-x:clip}
 }
 
 
-/* Final homepage composition: framed desktop portrait and editorial trust metrics. */
+
+/* Homepage: no portrait outlines; rounded photograph and integrated trust strip. */
 @media (min-width: 1051px) {
   #poczatek > .hero .portrait {
     margin: 18px 24px 20px 0;
-    border: 1px solid rgba(232, 203, 146, .60);
-    border-radius: 11px;
-    box-shadow: 0 0 0 7px rgba(232, 203, 146, .07);
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+    outline: none;
   }
-  #poczatek > .hero .portrait-frame {
-    display: block !important;
-    inset: 12px;
-    border: 1px solid rgba(232, 203, 146, .30);
-  }
+  #poczatek > .hero .portrait-frame { display: none !important; }
   #poczatek > .trust-bar--hero-desktop {
     padding: 14px 5% 13px;
     background: linear-gradient(90deg, #1d3127, #21382b 50%, #1d3127);
-    border-top: 1px solid rgba(232, 203, 146, .30);
+    border-top: 1px solid rgba(232, 203, 146, .25);
   }
   #poczatek > .trust-bar--hero-desktop .trust-inner > div {
     padding: 0 18px;
     border-right: 1px solid rgba(232, 203, 146, .25);
   }
-  #poczatek > .trust-bar--hero-desktop .trust-inner > div:last-child {
-    border-right: 0;
-  }
+  #poczatek > .trust-bar--hero-desktop .trust-inner > div:last-child { border-right: 0; }
 }
-@media (max-width: 1050px) {
+
+/* Phone layout mirrors the visual mockup:
+   headline, breathing space, short description, CTA, landscape portrait, four figures. */
+@media (max-width: 620px) {
+  #poczatek {
+    min-height: 0;
+    background: radial-gradient(ellipse at 12% 18%, #344d3a, #192e23 62%, #16281e);
+  }
+  #poczatek .hero-top-inner { min-height: 68px; }
+  #poczatek .hero {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  #poczatek .hero-copy {
+    padding: 22px 4px 27px;
+  }
+  #poczatek .hero-message { transform: none; }
+  #poczatek .hero h1 {
+    margin: 0 0 19px;
+    max-width: 100%;
+    font-size: clamp(36px, 9.6vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-wrap: initial;
+  }
+  #poczatek .hero-heading-line { display: block; }
+  #poczatek .hero-copy .hero-description {
+    max-width: 32ch;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+  #poczatek .hero-message > .cta {
+    margin-top: 23px;
+    min-height: 50px;
+    padding: 12px 21px;
+    font-size: 15px;
+  }
+  #poczatek .portrait {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+    outline: none;
+    overflow: hidden;
+  }
+  #poczatek .portrait-frame { display: none !important; }
+  #poczatek .portrait-photo,
+  #poczatek .portrait-clip { inset: 0; }
+  #poczatek .portrait-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+  }
+  #poczatek .portrait-labels { inset: 16px 17px 17px; }
+  #poczatek .specialties { font-size: 11px; }
+  #poczatek .signature { padding-bottom: 0; }
+  #poczatek .signature strong { font-size: clamp(20px, 5vw, 25px); }
   #poczatek + .trust-bar {
-    padding: 18px 5% 21px;
-    border-top: 1px solid rgba(232, 203, 146, .30);
+    margin: 0;
+    padding: 19px 16px 23px;
+    background: #192e23;
+    border-top: 0;
   }
   #poczatek + .trust-bar .trust-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 700px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 520px;
     gap: 0;
+    margin: auto;
   }
   #poczatek + .trust-bar .trust-inner > div {
     min-width: 0;
-    gap: 6px;
-    padding: 17px 9px;
-    border-bottom: 1px solid rgba(232, 203, 146, .18);
-    border-right: 1px solid rgba(232, 203, 146, .18);
+    padding: 4px 5px;
+    gap: 7px;
+    border: 0;
+    border-right: 1px solid rgba(232, 203, 146, .21);
+    text-align: center;
   }
-  #poczatek + .trust-bar .trust-inner > div:nth-child(even) {
-    border-right: none;
-  }
-  #poczatek + .trust-bar .trust-inner > div:nth-last-child(-n + 2) {
-    border-bottom: none;
-  }
+  #poczatek + .trust-bar .trust-inner > div:last-child { border-right: 0; }
   #poczatek + .trust-bar .trust-inner strong {
-    font-size: clamp(29px, 6vw, 37px);
+    font-size: clamp(23px, 6vw, 30px);
+    line-height: 1.1;
   }
   #poczatek + .trust-bar .trust-inner span {
-    font-size: 12px;
-    line-height: 1.4;
+    font-size: clamp(9px, 2.45vw, 11px);
+    line-height: 1.3;
+    text-wrap: balance;
   }
 }
