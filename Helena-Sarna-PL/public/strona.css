@@ -1708,3 +1708,19 @@ html,body{overflow-x:clip}
     border-right: 1px solid rgba(232, 203, 146, .32);
   }
 }
+
+/* Mobile: keep the long third trust-stat label inside its column. */
+@media (max-width: 620px) {
+  #poczatek > .trust-bar--hero-desktop .trust-inner > div:nth-child(3) span {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 3px;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    font-size: clamp(10px, 2.65vw, 11px);
+    line-height: 1.25;
+  }
+}
