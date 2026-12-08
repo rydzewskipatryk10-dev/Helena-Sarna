@@ -39,3 +39,28 @@ document.querySelectorAll('.burger').forEach(b=>{const n=b.parentNode.querySelec
   }, { threshold: 0.25 });
   bars.forEach((bar) => observer.observe(bar));
 })();
+
+
+// Fit the full Polish homepage headline to one line on the ACTUAL device font.
+(() => {
+  const title = document.querySelector('#poczatek #hero-title');
+  if (!title) return;
+  const range = document.createRange();
+  range.selectNodeContents(title);
+  const fit = () => {
+    if (window.innerWidth > 620) {
+      title.style.removeProperty('font-size');
+      return;
+    }
+    const available = title.clientWidth - 6;
+    if (available <= 0) return;
+    let size = Math.min(46, window.innerWidth * .115);
+    for (; size > 22; size -= .5) {
+      title.style.fontSize = size + 'px';
+      if (range.getBoundingClientRect().width <= available) break;
+    }
+  };
+  fit();
+  window.addEventListener('resize', fit, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
