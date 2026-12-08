@@ -1671,7 +1671,7 @@ html,body{overflow-x:clip}
 #poczatek .portrait-labels > .specialties { display: none; }
 @media (max-width: 620px) {
   #poczatek .portrait-labels {
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: flex-start;
   }
   #poczatek .portrait-labels > .specialties {
@@ -1690,5 +1690,21 @@ html,body{overflow-x:clip}
     text-shadow: 0 1px 5px rgba(0,0,0,.8);
     padding: 6px 9px;
     margin: 0;
+  }
+}
+
+/* Mobile trust statistics: accessible, discreet contrast without changing strip height. */
+@media (max-width: 620px) {
+  #poczatek > .trust-bar--hero-desktop .trust-inner strong {
+    color: #e8cb92;
+  }
+  #poczatek > .trust-bar--hero-desktop .trust-inner span {
+    color: #f8f0dc;
+    font-size: clamp(11px, 2.9vw, 12px);
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+  #poczatek > .trust-bar--hero-desktop .trust-inner > div:not(:last-child) {
+    border-right: 1px solid rgba(232, 203, 146, .32);
   }
 }
