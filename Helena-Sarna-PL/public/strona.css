@@ -1824,22 +1824,3 @@ html,body{overflow-x:clip}
   /* Avoid the trust strip overlapping the button below the portrait. */
   #poczatek > .trust-bar--hero-desktop { margin-top: 0; }
 }
-
-
-/* PL mobile hero: compact proportions with CTA directly below portrait. */
-@media (max-width: 620px) {
-  #poczatek .hero-copy {
-    padding-top: 0;
-    padding-bottom: 3px;
-  }
-  #poczatek .portrait {
-    height: clamp(315px, 43svh, 390px);
-  }
-  #poczatek .portrait-photo img {
-    object-position: 50% 48%;
-  }
-  #poczatek > .hero > .mobile-portrait-cta {
-    margin-top: 8px;
-    margin-bottom: 7px;
-  }
-}
