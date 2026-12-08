@@ -1692,19 +1692,3 @@ html,body{overflow-x:clip}
     margin: 0;
   }
 }
-
-/* Mobile trust statistics: stronger contrast with no strip height change. */
-@media (max-width: 620px) {
-  #poczatek > .trust-bar--hero-desktop .trust-inner strong {
-    color: #e8cb92;
-  }
-  #poczatek > .trust-bar--hero-desktop .trust-inner span {
-    color: #f8f0dc;
-    font-size: clamp(11px, 2.9vw, 12px);
-    line-height: 1.28;
-    text-wrap: balance;
-  }
-  #poczatek > .trust-bar--hero-desktop .trust-inner > div:not(:last-child) {
-    border-right: 1px solid rgba(232, 203, 146, .32);
-  }
-}
