@@ -214,6 +214,8 @@
     };
   });
   var started = false;
+  var strip = bar.parentElement;
+  strip.classList.add('is-reveal-ready');
   function visible() {
     var box = bar.getBoundingClientRect();
     return box.height > 0 && box.width > 0 && box.top < window.innerHeight - 24 && box.bottom > 20;
@@ -221,11 +223,12 @@
   function beginIfVisible() {
     if (started || !visible()) return;
     started = true;
+    strip.classList.add('is-revealed');
     stats.forEach(function (stat) { stat.element.textContent = stat.decimal ? '0,0' : '0'; });
     var start = Date.now();
     var ticker = window.setInterval(function () {
       var elapsed = Math.max(0, Date.now() - start);
-      var ratio = Math.min(1, elapsed / 1200);
+      var ratio = Math.min(1, elapsed / 1650);
       var eased = 1 - Math.pow(1 - ratio, 2);
       stats.forEach(function (stat) {
         if (!isFinite(stat.value) || ratio === 1) {
