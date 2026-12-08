@@ -1664,3 +1664,29 @@ html,body{overflow-x:clip}
   }
   #poczatek .hero-navigation .header-consultation span { display: none; }
 }
+
+/* Polish photo label: same exact typography and framed tag as EN Mara Vale. */
+#poczatek .portrait-labels > .specialties { display: none; }
+@media (max-width: 620px) {
+  #poczatek .portrait-labels {
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  #poczatek .portrait-labels > .specialties {
+    display: block;
+    align-self: flex-start;
+    color: #fff8e9;
+    background: #172019db;
+    border: 1px solid #bfab7f66;
+    border-radius: 3px;
+    font-size: .81rem;
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: normal;
+    text-transform: none;
+    text-shadow: 0 1px 5px rgba(0,0,0,.8);
+    padding: 6px 9px;
+    margin: 0;
+  }
+}
