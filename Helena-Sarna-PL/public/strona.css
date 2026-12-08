@@ -1468,10 +1468,10 @@ html,body{overflow-x:clip}
   #poczatek {
     display: flex;
     flex-direction: column;
-    height: 100svh;
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
+    height: auto;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow: visible;
     padding: 0;
   }
   #poczatek > .hero-top { flex: 0 0 auto; }
@@ -1540,7 +1540,7 @@ html,body{overflow-x:clip}
   #poczatek > .hero {
     display: flex;
     flex-direction: column;
-    flex: 1 1 0;
+    flex: 1 0 auto;
     width: calc(100% - 24px);
     max-width: 520px;
     min-height: 0;
@@ -1594,10 +1594,10 @@ html,body{overflow-x:clip}
   }
   #poczatek .portrait {
     position: relative;
-    flex: 1 1 0;
+    flex: 0 0 auto;
     width: 100%;
     min-height: 0;
-    height: auto;
+    height: clamp(400px, 115vw, 515px);
     aspect-ratio: auto;
     margin: 0;
     overflow: hidden;
@@ -1609,7 +1609,7 @@ html,body{overflow-x:clip}
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 43%;
+    object-position: 50% 68%;
   }
   #poczatek .portrait-location {
     display: block;
@@ -1650,7 +1650,6 @@ html,body{overflow-x:clip}
     overflow: visible;
   }
   #poczatek > .hero { flex: 0 0 auto; }
-  #poczatek .portrait { flex: none; height: 275px; min-height: 275px; }
   #poczatek > .trust-bar--hero-desktop { flex: 0 0 105px; }
 }
 @media (max-width: 360px) {
