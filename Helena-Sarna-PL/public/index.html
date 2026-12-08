@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#192e23"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Obsługa prawna dla firm | adw. Helena Sarna</title><meta name="description" content="Umowy handlowe, sprawy spółek i spory gospodarcze. Konsultacja od 350 zł."><meta name="robots" content="noindex,nofollow"><meta property="og:locale" content="pl_PL"><meta property="og:title" content="Obsługa prawna dla firm | Helena Sarna"><meta property="og:image" content="/grafika/podglad.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/grafika/podglad.jpg"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/strona.css"><script defer src="/interakcje.js?v=count-up5"></script></head><body><main>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#192e23"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Obsługa prawna dla firm | adw. Helena Sarna</title><meta name="description" content="Umowy handlowe, sprawy spółek i spory gospodarcze. Konsultacja od 350 zł."><meta name="robots" content="noindex,nofollow"><meta property="og:locale" content="pl_PL"><meta property="og:title" content="Obsługa prawna dla firm | Helena Sarna"><meta property="og:image" content="/grafika/podglad.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/grafika/podglad.jpg"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/strona.css"><script defer src="/interakcje.js?v=sticky-updated"></script></script></head><body><main>
   <div class="hero-shell" id="poczatek">
     <div class="hero-background" aria-hidden="true"></div>
     <header class="hero-top">
@@ -198,4 +198,50 @@
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2C10.3 21 3 13.7 2.1 4.2A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.5 2.1L7.8 10a16 16 0 0 0 6.2 6.2l1.4-1.3a2 2 0 0 1 2.1-.5l2.8.5a2 2 0 0 1 1.7 2z"/></svg>
     <span>Zadzwoń do kancelarii</span>
   </a>
-</aside></body></html>
+</aside><script>
+/* Polish homepage: independent, visible count-up for the trust statistics. */
+(function () {
+  var bar = document.querySelector('#poczatek > .trust-bar--hero-desktop .trust-inner');
+  if (!bar) return;
+  var stats = Array.from(bar.querySelectorAll('strong')).map(function (element) {
+    var finalText = element.textContent.trim();
+    element.setAttribute('aria-label', finalText);
+    return {
+      element: element, finalText: finalText,
+      value: parseFloat(finalText.replace(',', '.')),
+      decimal: finalText.indexOf(',') !== -1,
+      plus: finalText.slice(-1) === '+'
+    };
+  });
+  var started = false;
+  function visible() {
+    var box = bar.getBoundingClientRect();
+    return box.height > 0 && box.width > 0 && box.top < window.innerHeight - 24 && box.bottom > 20;
+  }
+  function beginIfVisible() {
+    if (started || !visible()) return;
+    started = true;
+    stats.forEach(function (stat) { stat.element.textContent = stat.decimal ? '0,0' : '0'; });
+    var start = Date.now() + 500;
+    var ticker = window.setInterval(function () {
+      var elapsed = Math.max(0, Date.now() - start);
+      var ratio = Math.min(1, elapsed / 2400);
+      var eased = 1 - Math.pow(1 - ratio, 2);
+      stats.forEach(function (stat) {
+        if (!isFinite(stat.value) || ratio === 1) {
+          stat.element.textContent = stat.finalText;
+          return;
+        }
+        var number = stat.value * eased;
+        var shown = stat.decimal ? number.toFixed(1).replace('.', ',') : String(Math.floor(number));
+        stat.element.textContent = shown + (stat.plus && number >= 1 ? '+' : '');
+      });
+      if (ratio === 1) window.clearInterval(ticker);
+    }, 40);
+  }
+  window.addEventListener('scroll', beginIfVisible, { passive: true });
+  window.addEventListener('resize', beginIfVisible);
+  window.addEventListener('pageshow', beginIfVisible);
+  window.setTimeout(beginIfVisible, 400);
+})();
+</script></body></html>
