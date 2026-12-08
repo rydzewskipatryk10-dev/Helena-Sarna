@@ -870,3 +870,38 @@ html,body{overflow-x:clip}
     padding-bottom: 10px;
   }
 }
+
+
+/* Mobile Polish hero: breathing room between headline, subheading and CTA. */
+@media (max-width: 620px) {
+  #poczatek .hero-copy {
+    padding: 18px 3px 36px;
+  }
+  #poczatek .hero-message {
+    width: 100%;
+    align-items: flex-start;
+  }
+  #poczatek .hero h1 {
+    max-width: 100%;
+    margin: 0 0 24px;
+    font-size: clamp(38px, 9.5vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-wrap: initial;
+  }
+  #poczatek .hero-heading-line { display: block; }
+  #poczatek .hero-copy .hero-description {
+    max-width: 32ch;
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  #poczatek .hero-message > .cta {
+    margin-top: 28px;
+    min-height: 51px;
+    padding: 13px 22px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
