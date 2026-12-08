@@ -41,7 +41,7 @@ document.querySelectorAll('.burger').forEach(b=>{const n=b.parentNode.querySelec
 })();
 
 
-// Fit the full Polish homepage headline to one line on the ACTUAL device font.
+// Fit the headline against actual rendered text width, without clipping "firm".
 (() => {
   const title = document.querySelector('#poczatek #hero-title');
   if (!title) return;
@@ -52,15 +52,26 @@ document.querySelectorAll('.burger').forEach(b=>{const n=b.parentNode.querySelec
       title.style.removeProperty('font-size');
       return;
     }
-    const available = title.clientWidth - 6;
-    if (available <= 0) return;
-    let size = Math.min(54, window.innerWidth * .14);
-    for (; size > 22; size -= .5) {
-      title.style.fontSize = size + 'px';
-      if (range.getBoundingClientRect().width <= available) break;
+    title.style.whiteSpace = 'nowrap';
+    const available = Math.max(1, Math.min(
+      title.clientWidth,
+      title.parentElement.clientWidth,
+      window.innerWidth - 16
+    ) - 12);
+    let low = 22;
+    let high = Math.min(55, window.innerWidth * 0.15);
+    // Binary search rather than fixed viewport sizing: iPhone fonts differ.
+    for (let n = 0; n < 14; n++) {
+      const mid = (low + high) / 2;
+      title.style.fontSize = mid.toFixed(2) + 'px';
+      const actual = Math.max(title.scrollWidth, range.getBoundingClientRect().width);
+      if (actual <= available) low = mid;
+      else high = mid;
     }
+    title.style.fontSize = Math.max(20, low - 0.7).toFixed(2) + 'px';
   };
   fit();
   window.addEventListener('resize', fit, { passive: true });
+  window.addEventListener('orientationchange', fit, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
