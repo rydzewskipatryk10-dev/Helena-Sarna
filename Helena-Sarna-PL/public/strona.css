@@ -1801,3 +1801,26 @@ html,body{overflow-x:clip}
     transform: none !important;
   }
 }
+
+
+/* Polish mobile hero: the main consultation CTA belongs directly below the photo. */
+.mobile-portrait-cta { display: none; }
+@media (max-width: 620px) {
+  #poczatek .hero-message > .cta { display: none; }
+  #poczatek > .hero > .mobile-portrait-cta {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    margin: 10px 0 10px;
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    align-self: stretch;
+    text-align: center;
+    font-size: 14px;
+  }
+  /* Avoid the trust strip overlapping the button below the portrait. */
+  #poczatek > .trust-bar--hero-desktop { margin-top: 0; }
+}
