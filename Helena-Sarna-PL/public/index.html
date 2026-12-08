@@ -23,6 +23,14 @@
         <p class="hero-description"><span class="hero-description-desktop">Pomagam przedsiębiorcom negocjować umowy, rozwiązywać spory z kontrahentami i prowadzić bieżące sprawy spółki.</span><span class="hero-description-mobile">Pomagam firmom w umowach, sporach z kontrahentami i sprawach spółek.</span></p>
         <a class="cta" href="#kontakt">Umów konsultację</a>
       </div>
+      <div class="hero-trust-inline" aria-label="Kancelaria w liczbach">
+        <div class="trust-inner">
+          <div><strong>12+</strong><span>Lat doświadczenia</span></div>
+          <div><strong>180+</strong><span>Obsłużonych firm</span></div>
+          <div><strong>350+</strong><span>Przeprowadzonych spraw</span></div>
+          <div><strong>5,0</strong><span>100 opinii</span></div>
+        </div>
+      </div>
     </div>
     <div class="portrait">
       <div class="portrait-clip">
@@ -201,52 +209,56 @@
     <span>Umów konsultację</span>
   </a>
 </aside><script>
-/* Polish homepage: independent, visible count-up for the trust statistics. */
+/* Homepage: animate only visible statistics, independently for desktop and mobile. */
 (function () {
-  var bar = document.querySelector('#poczatek > .trust-bar--hero-desktop .trust-inner');
-  if (!bar) return;
-  var stats = Array.from(bar.querySelectorAll('strong')).map(function (element) {
-    var finalText = element.textContent.trim();
-    element.setAttribute('aria-label', finalText);
-    return {
-      element: element, finalText: finalText,
-      value: parseFloat(finalText.replace(',', '.')),
-      decimal: finalText.indexOf(',') !== -1,
-      plus: finalText.slice(-1) === '+'
-    };
+  var strips = document.querySelectorAll('#poczatek .hero-trust-inline, #poczatek > .trust-bar--hero-desktop');
+  Array.prototype.forEach.call(strips, function (strip) {
+    var bar = strip.querySelector('.trust-inner');
+    if (!bar) return;
+    var stats = Array.prototype.map.call(bar.querySelectorAll('strong'), function (element) {
+      var finalText = element.textContent.trim();
+      element.setAttribute('aria-label', finalText);
+      return {
+        element: element,
+        finalText: finalText,
+        value: parseFloat(finalText.replace(',', '.')),
+        decimal: finalText.indexOf(',') !== -1,
+        plus: finalText.slice(-1) === '+'
+      };
+    });
+    var started = false;
+    strip.classList.add('is-reveal-ready');
+    function isVisible() {
+      var box = strip.getBoundingClientRect();
+      if (box.height === 0 || box.width === 0) return false;
+      return box.top < window.innerHeight - 12 && box.bottom > 12;
+    }
+    function startWhenVisible() {
+      if (started || !isVisible()) return;
+      started = true;
+      strip.classList.add('is-revealed');
+      stats.forEach(function (stat) { stat.element.textContent = stat.decimal ? '0,0' : '0'; });
+      var began = performance.now();
+      function tick(now) {
+        var progress = Math.min(1, (now - began) / 1650);
+        var eased = 1 - Math.pow(1 - progress, 2);
+        stats.forEach(function (stat) {
+          if (!isFinite(stat.value) || progress === 1) {
+            stat.element.textContent = stat.finalText;
+          } else {
+            var number = stat.value * eased;
+            var shown = stat.decimal ? number.toFixed(1).replace('.', ',') : String(Math.floor(number));
+            stat.element.textContent = shown + (stat.plus && number >= 1 ? '+' : '');
+          }
+        });
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    window.addEventListener('scroll', startWhenVisible, { passive: true });
+    window.addEventListener('resize', startWhenVisible);
+    window.addEventListener('pageshow', startWhenVisible);
+    window.setTimeout(startWhenVisible, 200);
   });
-  var started = false;
-  var strip = bar.parentElement;
-  strip.classList.add('is-reveal-ready');
-  function visible() {
-    var box = bar.getBoundingClientRect();
-    return box.height > 0 && box.width > 0 && box.top < window.innerHeight - 24 && box.bottom > 20;
-  }
-  function beginIfVisible() {
-    if (started || !visible()) return;
-    started = true;
-    strip.classList.add('is-revealed');
-    stats.forEach(function (stat) { stat.element.textContent = stat.decimal ? '0,0' : '0'; });
-    var start = Date.now();
-    var ticker = window.setInterval(function () {
-      var elapsed = Math.max(0, Date.now() - start);
-      var ratio = Math.min(1, elapsed / 1650);
-      var eased = 1 - Math.pow(1 - ratio, 2);
-      stats.forEach(function (stat) {
-        if (!isFinite(stat.value) || ratio === 1) {
-          stat.element.textContent = stat.finalText;
-          return;
-        }
-        var number = stat.value * eased;
-        var shown = stat.decimal ? number.toFixed(1).replace('.', ',') : String(Math.floor(number));
-        stat.element.textContent = shown + (stat.plus && number >= 1 ? '+' : '');
-      });
-      if (ratio === 1) window.clearInterval(ticker);
-    }, 16);
-  }
-  window.addEventListener('scroll', beginIfVisible, { passive: true });
-  window.addEventListener('resize', beginIfVisible);
-  window.addEventListener('pageshow', beginIfVisible);
-  window.setTimeout(beginIfVisible, 400);
 })();
 </script></body></html>
