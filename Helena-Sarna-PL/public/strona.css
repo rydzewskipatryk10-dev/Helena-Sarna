@@ -1472,7 +1472,9 @@ html,body{overflow-x:clip}
     min-height: 100svh;
     min-height: 100dvh;
     overflow: visible;
-    padding: 0;
+    box-sizing: border-box;
+    background-color: #192e23;
+    padding: 0 0 max(56px, env(safe-area-inset-bottom, 0px));
   }
   #poczatek > .hero-top { flex: 0 0 auto; }
   #poczatek .hero-top-inner {
