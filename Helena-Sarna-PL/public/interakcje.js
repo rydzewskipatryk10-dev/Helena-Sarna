@@ -39,3 +39,23 @@ document.querySelectorAll('.burger').forEach(b=>{const n=b.parentNode.querySelec
   }, { threshold: 0.25 });
   bars.forEach((bar) => observer.observe(bar));
 })();
+
+
+// Mobile bottom call button appears after initial scrolling and remains fixed below.
+(() => {
+  const bar = document.getElementById('mobile-sticky-call');
+  if (!bar) return;
+  const mobile = window.matchMedia('(max-width: 620px)');
+  const update = () => {
+    const threshold = Math.min(180, Math.max(100, window.innerHeight * .2));
+    const visible = mobile.matches && window.scrollY > threshold;
+    bar.classList.toggle('is-visible', visible);
+    bar.setAttribute('aria-hidden', String(!visible));
+    const action = bar.querySelector('a');
+    if (action) action.tabIndex = visible ? 0 : -1;
+  };
+  window.addEventListener('scroll', update, {passive: true});
+  window.addEventListener('resize', update, {passive: true});
+  window.addEventListener('pageshow', update);
+  update();
+})();
