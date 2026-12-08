@@ -1397,7 +1397,7 @@ html,body{overflow-x:clip}
   }
   #poczatek .portrait-labels { inset: 12px 13px 13px; }
   #poczatek .portrait-labels .signature { flex-wrap: nowrap; gap: 7px; }
-  #poczatek .portrait-labels .signature strong { font-size: clamp(17px, 4.9vw, 23px); }
+  #poczatek .portrait-labels .signature strong { font-size: clamp(21px, 5.9vw, 27px); }
   #poczatek .portrait-labels .signature .bar-id { font-size: clamp(8px, 2.3vw, 10px); }
 
   /* Use the existing strip INSIDE the hero on mobile.
