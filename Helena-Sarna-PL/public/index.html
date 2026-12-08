@@ -222,10 +222,10 @@
     if (started || !visible()) return;
     started = true;
     stats.forEach(function (stat) { stat.element.textContent = stat.decimal ? '0,0' : '0'; });
-    var start = Date.now() + 500;
+    var start = Date.now();
     var ticker = window.setInterval(function () {
       var elapsed = Math.max(0, Date.now() - start);
-      var ratio = Math.min(1, elapsed / 2400);
+      var ratio = Math.min(1, elapsed / 1200);
       var eased = 1 - Math.pow(1 - ratio, 2);
       stats.forEach(function (stat) {
         if (!isFinite(stat.value) || ratio === 1) {
@@ -237,7 +237,7 @@
         stat.element.textContent = shown + (stat.plus && number >= 1 ? '+' : '');
       });
       if (ratio === 1) window.clearInterval(ticker);
-    }, 40);
+    }, 16);
   }
   window.addEventListener('scroll', beginIfVisible, { passive: true });
   window.addEventListener('resize', beginIfVisible);
