@@ -157,19 +157,20 @@
         <a class="header-consultation" aria-label="Zadzwoń do kancelarii" href="tel:+48123456789"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2C10.3 21 3 13.7 2.1 4.2A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.5 2.1L7.8 10a16 16 0 0 0 6.2 6.2l1.4-1.3a2 2 0 0 1 2.1-.5l2.8.5a2 2 0 0 1 1.7 2z"/></svg><span>+48 123 456 789</span></a>
       </div>
       <form class="contact-form" id="contact-form" method="post" aria-labelledby="contact-form-title" aria-describedby="contact-note">
-        <h3 id="contact-form-title">Umów konsultację</h3>
+        <h3 id="contact-form-title">Zostaw numer, oddzwonimy</h3>
+        <p class="contact-form-lead">Podaj numer telefonu. Pozostałe pola są opcjonalne.</p>
         <div class="contact-fields">
           <label class="contact-field contact-field--wide">
-            <span>Imię i nazwisko</span>
-            <input type="text" name="name" autocomplete="name" required>
+            <span>Numer telefonu</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
           </label>
-          <label class="contact-field">
-            <span>Telefon</span>
-            <input type="tel" name="phone" autocomplete="tel" required>
+          <label class="contact-field contact-field--wide">
+            <span>Imię i nazwisko (opcjonalnie)</span>
+            <input type="text" name="name" autocomplete="name">
           </label>
           <label class="contact-field">
             <span>Adres e-mail</span>
-            <input type="email" name="email" autocomplete="email" required>
+            <input type="email" name="email" autocomplete="email">
           </label>
           <label class="contact-field contact-field--wide">
             <span>Czego dotyczy sprawa</span>
@@ -184,12 +185,12 @@
           </label>
           <label class="contact-field contact-field--wide">
             <span>Krótki opis sprawy</span>
-            <textarea name="message" rows="4" placeholder="Np. potrzebuję sprawdzić umowę z dostawcą przed podpisaniem." required></textarea>
+            <textarea name="message" rows="3" placeholder="Opcjonalnie: krótko opisz temat rozmowy."></textarea>
           </label>
         </div>
         <div class="contact-actions">
-          <button class="cta" type="submit" disabled>Umów konsultację</button>
-          <p class="contact-note" id="contact-note">Nie wpisuj informacji poufnych. Formularz nie przesyła danych do kancelarii.</p>
+          <button class="cta" type="submit" disabled>Zostaw numer, oddzwonimy</button>
+          <p class="contact-note" id="contact-note">Zasady przetwarzania danych osobowych opisuje <a href="/polityka-prywatnosci/">Polityka prywatności</a>. Informacje uzyskane przez adwokata w związku z udzielaniem pomocy prawnej są objęte tajemnicą zawodową. <span class="contact-demo-note">Wersja demonstracyjna: formularz nie wysyła danych.</span></p>
           <p class="contact-status" role="status"></p>
         </div>
       </form>
