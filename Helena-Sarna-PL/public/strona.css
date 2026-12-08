@@ -1461,26 +1461,218 @@ html,body{overflow-x:clip}
 }
 
 
-/* iOS browser viewport: keep the next section behind translucent Safari
-   controls, while keeping the four trust figures visible. */
+
+/* 2026-12-08: coherent, readable mobile first screen (PL only).
+   The first section fills the visible viewport on tall phones, and
+   grows naturally rather than clipping text on short phones. */
 @media (max-width: 620px) {
-  html { background-color: #192e23; }
+  html { background: #192e23; }
   #poczatek {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow: visible;
     background: radial-gradient(ellipse at 12% 18%, #344d3a, #192e23 62%, #16281e);
   }
+  #poczatek > .hero-top { flex: 0 0 auto; }
   #poczatek .hero-top-inner {
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    min-height: calc(62px + env(safe-area-inset-top, 0px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px;
+    width: calc(100% - 24px);
+    min-height: clamp(73px, 9.5svh, 86px);
+    padding: 0;
+    margin-inline: auto;
   }
+  #poczatek .brand-origin {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  #poczatek .hero-top .brand {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    gap: 5px;
+    margin: 0;
+    align-items: center;
+  }
+  #poczatek .hero-top .mark {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+  }
+  #poczatek .hero-top .mark img { width: 21px; }
+  #poczatek .hero-top .brand-name {
+    font-size: clamp(12px, 3.3vw, 15px);
+    line-height: 1.1;
+  }
+  #poczatek .hero-top .brand-name small {
+    font-size: clamp(8px, 2vw, 10px);
+    letter-spacing: .025em;
+  }
+  #poczatek .hero-navigation {
+    display: flex;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0;
+  }
+  #poczatek .hero-navigation .header-consultation {
+    display: inline-flex;
+    flex: 0 0 auto;
+    justify-self: auto;
+    gap: 4px;
+    min-height: 37px;
+    padding: 0 clamp(4px, 1.5vw, 8px);
+    font-size: clamp(9px, 2.4vw, 11px);
+    white-space: nowrap;
+  }
+  #poczatek .hero-navigation .header-consultation svg {
+    width: 15px;
+    height: 15px;
+  }
+  #poczatek .burger {
+    display: block;
+    flex: 0 0 31px;
+    width: 31px;
+    min-width: 31px;
+    min-height: 37px;
+    padding: 2px;
+    font-size: 23px;
+  }
+  #poczatek > .hero {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    width: calc(100% - 24px);
+    max-width: 520px;
+    min-height: 0;
+    height: auto;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  #poczatek .hero-copy {
+    flex: 0 0 auto;
+    top: 0;
+    width: 100%;
+    min-width: 0;
+    padding: clamp(8px, 1.5svh, 14px) 0 clamp(14px, 2svh, 20px);
+    align-items: stretch;
+  }
+  #poczatek .hero-message {
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+    transform: none;
+  }
+  #poczatek .hero h1 {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 clamp(18px, 2.6svh, 24px);
+    font-size: clamp(34px, 9.6vw, 44px);
+    line-height: 1.07;
+    letter-spacing: -.045em;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    text-align: left;
+  }
+  #poczatek .hero-copy .hero-description {
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(13px, 3.6vw, 15px);
+    line-height: 1.5;
+  }
+  #poczatek .hero-message > .cta {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    margin-top: clamp(21px, 3svh, 29px);
+    padding: 11px 14px;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    text-align: center;
+  }
+  #poczatek .portrait {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: clamp(230px, 37svh, 450px);
+    height: auto;
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+  }
+  #poczatek .portrait-clip,
+  #poczatek .portrait-photo { inset: 0; }
+  #poczatek .portrait-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 69%;
+  }
+  #poczatek .portrait-location {
+    display: inline-block;
+    position: absolute;
+    z-index: 5;
+    top: 13px;
+    left: 13px;
+    width: max-content;
+    max-width: calc(100% - 26px);
+    padding: 6px 9px;
+    border: 1px solid rgba(191,171,127,.55);
+    border-radius: 3px;
+    background: rgba(23,32,25,.86);
+    color: #fff8e9;
+    font: 600 clamp(9px, 2.5vw, 11px)/1.35 Arial, sans-serif;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    white-space: normal;
+  }
+  #poczatek > .trust-bar--hero-desktop {
+    display: flex;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    min-height: clamp(105px, 13.5svh, 130px);
+    margin: 0;
+    padding: 13px 12px max(13px, env(safe-area-inset-bottom, 0px));
+    align-items: center;
+    background: #192e23;
+  }
+  #poczatek > .trust-bar--hero-desktop .trust-inner {
+    width: 100%;
+    max-width: 520px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 auto;
+    gap: 0;
+  }
+  #poczatek + .trust-bar { display: none; }
 }
-@supports (-webkit-touch-callout: none) {
-  @media (max-width: 620px) and (min-height: 611px) {
-    #poczatek {
-      box-sizing: border-box;
-      height: calc(100dvh + 56px);
-      padding-bottom: 56px;
-      background-color: #192e23;
-    }
+@media (max-width: 360px) {
+  #poczatek .hero-top-inner { gap: 4px; }
+  #poczatek .hero-navigation { gap: 3px; }
+  #poczatek .hero-top .brand-name { font-size: 11px; }
+  #poczatek .hero-navigation .header-consultation {
+    width: auto;
+    min-height: 36px;
+    padding-inline: 4px;
+    font-size: 9px;
   }
+  #poczatek .hero-navigation .header-consultation span {
+    display: inline;
+  }
+  #poczatek .hero h1 { font-size: clamp(31px, 10vw, 35px); }
 }
