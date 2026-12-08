@@ -1328,7 +1328,7 @@ html,body{overflow-x:clip}
     width: 100%;
     max-width: none;
     margin: 0 0 8px;
-    font-size: clamp(26px, 11.5vw, 48px);
+    font-size: clamp(23px, 7vw, 32px);
     line-height: 1.1;
     letter-spacing: -.052em;
     white-space: nowrap;
@@ -1458,4 +1458,29 @@ html,body{overflow-x:clip}
   #poczatek { height: auto; min-height: 100svh; min-height: 100dvh; overflow: visible; }
   #poczatek > .hero { flex: none; }
   #poczatek .portrait { flex: none; height: 270px; }
+}
+
+
+/* iOS browser viewport: keep the next section behind translucent Safari
+   controls, while keeping the four trust figures visible. */
+@media (max-width: 620px) {
+  html { background-color: #192e23; }
+  #poczatek {
+    background: radial-gradient(ellipse at 12% 18%, #344d3a, #192e23 62%, #16281e);
+  }
+  #poczatek .hero-top-inner {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    min-height: calc(62px + env(safe-area-inset-top, 0px));
+  }
+}
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 620px) and (min-height: 611px) {
+    #poczatek {
+      box-sizing: border-box;
+      height: calc(100dvh + 56px);
+      padding-bottom: 56px;
+      background-color: #192e23;
+    }
+  }
 }
